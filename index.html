@@ -1,3 +1,114 @@
+Alpogrep427
+capuchin-sandbox
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+Files
+Go to file
+t
+T
+extras.js
+index.html
+capuchin-sandbox
+/
+index.html
+in
+main
+
+Edit
+
+Preview
+Indent mode
+
+Spaces
+Indent size
+
+2
+Line wrap mode
+
+No wrap
+Editing index.html file contents
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capuchin Sandbox</title>
 <style>body{margin:0;overflow:hidden;font:14px system-ui}#h{position:fixed;top:8px;left:8px;background:#000a;color:#fff;padding:10px;border-radius:8px;max-width:340px}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
@@ -72,26 +183,4 @@ R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),vr=R.xr.isPresen
    if(c&&c.visible){live=true;c.getWorldPosition(h.c);c.getWorldQuaternion(h.q);const b=c.userData.src.gamepad?.buttons||[];want=[b[0]?.pressed,b[1]?.pressed,b[4]?.pressed||b[5]?.pressed]}}
   else{h.c.set(-h.side*.3,-.4,-.35).applyQuaternion(yq).add(head);h.q.copy(yq)}
   wants[i]=want;
-  if(!vr||!live){h.anchor=null;h.fresh=true;return}
-  if(h.fresh){h.prev.copy(h.c);h.last.copy(h.c);h.fresh=false}
-  h.speed=h.c.distanceTo(h.last)/dt;h.last.copy(h.c);
-  if(h.anchor){const away=h.c.clone().sub(h.anchor);if(away.dot(h.n)>.015||away.length()>.8){h.prev.copy(h.anchor);h.anchor=null}}
-  if(!h.anchor){const s=Math.ceil(h.prev.distanceTo(h.c)/.03)||1;for(let k=1;k<=s;k++){const p=h.prev.clone().lerp(h.c,k/s),nn=hit(p,.06);if(nn){h.anchor=p;h.n=nn;tap();break}}
-   if(!h.anchor)h.prev.copy(h.c)}
-  if(h.anchor){fix.add(h.anchor).sub(h.c);n++}});
- if(!vr){const d=V((keys.KeyD||0)-(keys.KeyA||0),0,(keys.KeyS||0)-(keys.KeyW||0)).normalize().applyAxisAngle(UP,yaw);vel.x=d.x*3;vel.z=d.z*3}
- let ground;
- if(n){const before=rig.position.clone();move(fix.divideScalar(n));const v=rig.position.clone().sub(before).divideScalar(dt);vel.lerp(v,.35).clampLength(0,6.5)}
- else{if(was)vel.multiplyScalar(+sens.value).clampLength(0,7);vel.y-=9.8*dt;ground=move(vel.clone().multiplyScalar(dt));if(ground){vel.x*=.88;vel.z*=.88;if(!vr&&keys.Space)vel.y=5}}
- if(rig.position.y<-6)reset();
- if(me){cam.getWorldPosition(head);body.position.set(head.x,head.y-.3,head.z).addScaledVector(V(0,0,1).applyQuaternion(yq),.08);body.rotation.y=hy+Math.PI;
-  me.head.scale.setScalar(!vr&&third?1:.001);hands.forEach((h,i)=>pose(h,dt,wants[i]));
-  for(const p of npcs){const o=p.o,to=head.clone().sub(o.position).setY(0),d=to.length();let face;
-   if(p.stun>0){p.stun-=dt;o.position.addScaledVector(p.kb,dt);p.kb.multiplyScalar(.9);o.rotation.z=Math.sin(p.stun*20)*.25}
-   else{o.rotation.z=0;if(d<2){face=to;p.l.say(p.name+': '+p.line)}else{const w=p.goal.clone().sub(o.position).setY(0);if(w.length()<.2)p.goal.set(Math.random()*16-8,.4,Math.random()*16-8);else{o.position.addScaledVector(w.normalize(),dt*.8);face=w}p.l.say(p.name)}}
-   if(face)o.rotation.y=Math.atan2(face.x,face.z);
-   const q=o.position.clone();if(hit(q,.3)){o.position.x=q.x;o.position.z=q.z;p.goal.copy(o.position)}
-   if(vr&&p.stun<=0)for(const h of hands)if(h.speed>1.6&&h.c.distanceTo(o.position)<.4){p.stun=1;p.kb.copy(o.position).sub(h.c).setY(0).setLength(2.5);p.l.say(p.name+': Whoa!');tap(320)}}}
- if(!vr&&third){cam.position.set(0,1.1,0).add(V(0,0,2).applyAxisAngle(UP,yaw));cam.updateMatrixWorld()}
- ext(dt,vr,wants);R.render(scene,cam)});
-</script></body></html>
+Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
